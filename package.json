@@ -1,7 +1,7 @@
 {
   "name": "ether-docs",
   "private": true,
-  "version": "3.3.24",
+  "version": "3.3.25",
   "type": "module",
   "scripts": {
     "dev": "next dev --turbo",
