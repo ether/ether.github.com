@@ -30,8 +30,8 @@ export const PluginsFooter = () => {
                 })
             }
             <PaginationItem>
-                <PaginationNext className="text-white" aria-disabled={filteredPlugins && filteredPlugins.length -1 == currentPage} onClick={()=>{
-                    if (currentPage === filteredPlugins!.length -1) return
+                <PaginationNext className="text-white" aria-disabled={currentPage >= filteredPlugins.length - 1} onClick={()=>{
+                    if (currentPage >= filteredPlugins.length - 1) return
                     setCurrentPage(currentPage+1)
                 }} />
             </PaginationItem>

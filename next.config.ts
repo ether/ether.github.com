@@ -10,10 +10,6 @@ const nextConfig: import('next').NextConfig = {
             {
                 source: '/plugins.viewer.json',
                 destination: 'https://static.etherpad.org/plugins.viewer.json',
-            },
-            {
-                source: '/server-stats.json',
-                destination: 'https://static.etherpad.org/server-stats.json',
             }
         ]
     }

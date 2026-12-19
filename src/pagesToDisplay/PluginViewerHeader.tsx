@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {Checkbox} from "@/components/ui/checkbox.tsx";
 import {Select, SelectContent, SelectItem, SelectTrigger} from "@/components/ui/select.tsx";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
@@ -19,28 +18,23 @@ export const PluginViewerHeader = ()=> {
         <div className="text-white text-2xl">
             This page lists all available plugins for etherpad hosted on npm. <div
             className=""><span className="text-primary">{plugins?.downloadCount}</span> downloads
-            of <span className="text-primary">{plugins?.list.length}</span> plugins in the last month. </div>
-            <div>There are about <span  className="text-primary">10969</span> instances</div>
-            For more information about Etherpad visit <Link href="https://etherpad.org"
-                                                            target="_blank">https://etherpad.org</Link>
+            of <span className="text-primary">{plugins?.list.length}</span> plugins in the last month.</div>
         </div>
         <h2 className="text-3xl text-primary">Plugins ({plugins?.list.length})</h2>
         <div className="flex gap-5 border-t-[1px] border-b-[1px] border-gray-600 pt-2 pb-2">
-                <Checkbox className="text-white bg-primary data-[state=checked]:bg-primary border-none self-center" checked={pluginData?.filterOfficial}
-                          onCheckedChange={() => setOfficalOnly(!pluginData?.filterOfficial)} id="c1"/>
+                <Checkbox className="text-white bg-primary data-[state=checked]:bg-primary border-none self-center" checked={pluginData?.filterOfficial ?? false}
+                          disabled={!pluginData} onCheckedChange={checked => setOfficalOnly(checked === true)} id="c1"/>
                 <label className="text-white ml-2 mt-auto text-2xl" htmlFor="c1">
                     Only official plugins
                 </label>
             <span className="text-white mt-auto text-2xl">Sort by:</span>
-            <Select onValueChange={(v: string) => {
+            <Select disabled={!pluginData} onValueChange={(v: string) => {
                 setSortKey(v);
             }}>
                 <SelectTrigger className="bg-gray-700 text-white border-[1px] w-1/2 pt-1 pl-2">{pluginData?.sortKey}</SelectTrigger>
                 <SelectContent className="bg-gray-700 text-white">
                     <SelectItem className="bg-gray-700" value="downloads">Downloads</SelectItem>
-                    <SelectItem className="bg-gray-700" onClick={() => {
-                        setSortKey('created');
-                    }} value={"created"}>Created</SelectItem>
+                    <SelectItem className="bg-gray-700" value="created">Created</SelectItem>
                     <SelectItem className="bg-gray-700" value="updated">Updated</SelectItem>
                     <SelectItem className="bg-gray-700" value="newest">Newest</SelectItem>
                 </SelectContent>
