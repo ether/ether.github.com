@@ -1,11 +1,11 @@
 {
   "compilerOptions": {
     "paths": {
-    "@/*": [
-      "./src/*"
-    ]
-  },
-  "target": "ES2023",
+      "@/*": [
+        "./src/*"
+      ]
+    },
+    "target": "ES2023",
     "useDefineForClassFields": true,
     "lib": [
       "ES2023",
@@ -20,7 +20,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
@@ -38,7 +38,9 @@
     "./dist/types/**/*.ts",
     "./next-env.d.ts",
     "./src",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "dist/types/**/*.ts",
+    "dist/dev/types/**/*.ts"
   ],
   "exclude": [
     "./node_modules"

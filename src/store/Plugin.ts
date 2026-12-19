@@ -71,34 +71,3 @@ export type PluginMappedResponseVal = PluginResponseVal & {
     name: string,
     image?: string
 }
-
-
-export type ServerStats = {
-    clients: {
-        count: number
-    },
-    org: [
-        {
-            name: string,
-            count: number
-        }
-    ],
-    isp: [
-        {
-            name: string,
-            count: number
-        }
-    ],
-    country: [
-        {
-            name: string,
-            count: number
-        }
-    ],
-    user_agent:[
-        {
-            name: string,
-            count: number
-        }
-    ]
-}

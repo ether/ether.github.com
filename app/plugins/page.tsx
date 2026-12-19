@@ -2,8 +2,8 @@
 
 import {useUIStore} from "../../src/store/store";
 import {useEffect} from "react";
-import axios, {AxiosResponse} from "axios";
-import {PluginResponse, ServerStats} from "../../src/store/Plugin";
+import {PluginResponse} from "../../src/store/Plugin";
+import {Header} from "../../src/pagesToDisplay/Header";
 import {PluginViewerHeader} from "../../src/pagesToDisplay/PluginViewerHeader";
 import {PluginsList} from "../../src/pagesToDisplay/PluginsList";
 import {PluginsFooter} from "../../src/pagesToDisplay/PluginsFooter";
@@ -86,16 +86,8 @@ export default function PluginViewer() {
             });
     }
 
-    function performStatSearch() {
-        axios.get(productionURL + '/server-stats.json')
-            .then((data: AxiosResponse<ServerStats>) => {
-                useUIStore.setState({serverStats: data.data})
-            })
-    }
-
     useEffect(() => {
         performSearch();
-        performStatSearch();
     }, []);
 
     return (
@@ -108,6 +100,11 @@ export default function PluginViewer() {
           background-color: rgb(31 41 55 / 1);
       }
     `}</style>
+            <div className="sticky top-0 z-50 w-full">
+                <div className="relative top-0">
+                    <Header/>
+                </div>
+            </div>
             <div className="w-full md:w-3/4">
                 <PluginViewerHeader/>
 

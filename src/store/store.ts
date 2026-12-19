@@ -1,5 +1,5 @@
 import {create} from "zustand";
-import {PluginResponseVal, ServerStats} from "./Plugin.ts";
+import {PluginResponseVal} from "./Plugin.ts";
 
 
 export type FileNotPresentMetaData = {
@@ -98,6 +98,45 @@ type PluginData = {
     lastModified: number|null
 } | undefined
 
+function getFilteredPluginPages(pluginData: NonNullable<PluginData>, searchTerm: string): PluginResponseVal[][] {
+    const filteredList = pluginData.list.filter(plugin =>
+        (!pluginData.filterOfficial || plugin.official) &&
+        (searchTerm.trim().length === 0 || plugin.name.toLowerCase().includes(searchTerm.toLowerCase()))
+    ).toSorted((a, b) => {
+        if (pluginData.sortKey === 'created') {
+            const aCreated = Date.parse(a.created);
+            const bCreated = Date.parse(b.created);
+            if (Number.isNaN(aCreated)) {
+                return Number.isNaN(bCreated) ? 0 : 1;
+            } else if (Number.isNaN(bCreated)) {
+                return -1;
+            }
+            return bCreated - aCreated;
+        } else if (pluginData.sortKey === 'newest') {
+            if (a.created === undefined) {
+                return b.created === undefined ? 0 : 1;
+            } else if (b.created === undefined) {
+                return -1;
+            }
+            return a.created === b.created ? 0 : a.created < b.created ? 1 : -1;
+        } else if (pluginData.sortKey === 'updated') {
+            if (a.modified === undefined) {
+                return b.modified === undefined ? 0 : 1;
+            } else if (b.modified === undefined) {
+                return -1;
+            }
+            return a.modified === b.modified ? 0 : a.modified < b.modified ? 1 : -1;
+        }
+        return (b.downloads || 0) - (a.downloads || 0);
+    });
+
+    const chunks: PluginResponseVal[][] = [];
+    for (let i = 0; i < filteredList.length; i += 30) {
+        chunks.push(filteredList.slice(i, i + 30));
+    }
+    return chunks;
+}
+
 type StoreType = {
     isDarkMode: boolean,
     toggleDarkMode: () => void,
@@ -112,9 +151,8 @@ type StoreType = {
     setFileNotPresentMetaData: (fileNotPresentMetaData: FileNotPresentMetaData) => void,
     pluginSearchTerm: string,
     setPluginSearchTerm: (pluginSearchTerm: string) => void,
-    serverStats: ServerStats | undefined,
     pluginData: PluginData,
-    setPluginData: (pluginData: PluginData) => void,
+    setPluginData: (pluginData: NonNullable<PluginData>) => void,
     filteredPlugins: PluginResponseVal[][] // 30 entries per page,
     currentPage: number,
     setCurrentPage: (currentPage: number) => void,
@@ -168,113 +206,43 @@ export const useUIStore = create<StoreType>((set, getState) => ({
     }),
     pluginSearchTerm: "",
     setPluginSearchTerm: (pluginSearchTerm: string) => {
-        if (pluginSearchTerm.trim().length == 0) {
-            const chunkSize = 30;
-            const chunks = [];
-            for (let i = 0; i < getState().pluginData!.list.length; i += chunkSize) {
-                const chunk = getState().pluginData!.list.slice(i, i + chunkSize);
-                chunks.push(chunk);
-            }
-            set({
-                filteredPlugins: chunks
-            })
-        } else {
-            const chunkSize = 30;
-            const chunks = [];
-            const filteredList = getState().pluginData!.list.filter((plugin) => {
-                return plugin.name.toLowerCase().includes(pluginSearchTerm.toLowerCase())
-            })
-            for (let i = 0; i < filteredList.length; i += chunkSize) {
-                const chunk = filteredList.slice(i, i + chunkSize);
-                chunks.push(chunk);
-            }
-            set({
-                filteredPlugins: chunks
-            })
-        }
-
+        const pluginData = getState().pluginData;
         set({
-            pluginSearchTerm
+            pluginSearchTerm,
+            filteredPlugins: pluginData ? getFilteredPluginPages(pluginData, pluginSearchTerm) : [],
+            currentPage: 0
         })
     },
-    serverStats: undefined,
     pluginData: undefined,
     filteredPlugins: [],
 
-    setPluginData: (pluginData: PluginData)=>{
-        const chunkSize = 30;
-        const chunks = [];
-        for (let i = 0; i < pluginData!.list.length; i += chunkSize) {
-            const chunk = pluginData!.list.slice(i, i + chunkSize);
-            chunks.push(chunk);
-        }
+    setPluginData: (pluginData: NonNullable<PluginData>)=>{
         set({
             pluginData,
-            filteredPlugins: chunks
+            filteredPlugins: getFilteredPluginPages(pluginData, getState().pluginSearchTerm),
+            currentPage: 0
         })
     },
     currentPage: 0,
     setCurrentPage: (currentPage: number) => set({currentPage}),
     setOfficialOnly: (officialOnly: boolean) => {
-        console.log('officialOnly', officialOnly)
-        if (officialOnly) {
-            const filteredPlugins = getState().filteredPlugins.flat(1).filter((plugin) => {
-                return plugin.official
-            })
-            const chunkSize = 30;
-            const chunks = [];
-            for (let i = 0; i < filteredPlugins!.length; i += chunkSize) {
-                const chunk = filteredPlugins!.slice(i, i + chunkSize);
-                chunks.push(chunk);
-            }
-            set({
-                filteredPlugins: chunks
-            })
-        }
-
-
+        const currentData = getState().pluginData;
+        if (!currentData) return;
+        const pluginData = {...currentData, filterOfficial: officialOnly};
         set({
-            pluginData: {
-                ...getState().pluginData!,
-                filterOfficial: officialOnly
-            }
+            pluginData,
+            filteredPlugins: getFilteredPluginPages(pluginData, getState().pluginSearchTerm),
+            currentPage: 0
         })
     },
     setSortKey: (sortKey: string) => {
-        const newList = getState().filteredPlugins.flat(1).toSorted((a,b)=> {
-            if (sortKey === 'newest') {
-                if (a.created === undefined) {
-                    return 1;
-                } else if (b.created === undefined) {
-                    return -1;
-                }
-                return a.created < b.created ? 1 : -1;
-            } else if (sortKey === 'updated') {
-                if (a.modified === undefined) {
-                    return 1;
-                } else if (b.modified === undefined) {
-                    return -1;
-                }
-                return a.modified < b.modified ? 1 : -1;
-            } else {
-                return a.downloads < b.downloads ? 1 : -1;
-            }
-        })
-
-        const chunkSize = 30;
-        const chunks = [];
-        for (let i = 0; i < newList!.length; i += chunkSize) {
-            const chunk = newList!.slice(i, i + chunkSize);
-            chunks.push(chunk);
-        }
-
+        const currentData = getState().pluginData;
+        if (!currentData) return;
+        const pluginData = {...currentData, sortKey};
         set({
-            filteredPlugins: chunks
+            pluginData,
+            filteredPlugins: getFilteredPluginPages(pluginData, getState().pluginSearchTerm),
+            currentPage: 0
         })
-
-        set({pluginData: {
-                ...getState().pluginData!,
-                sortKey: sortKey
-            }})
     }
 }))
