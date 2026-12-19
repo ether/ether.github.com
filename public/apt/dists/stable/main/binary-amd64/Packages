@@ -1,10 +1,10 @@
 Package: etherpad
 Architecture: amd64
-Version: 3.3.29-1
+Version: 3.3.30-1
 Priority: optional
 Section: web
 Maintainer: Etherpad Foundation <contact@etherpad.org>
-Installed-Size: 161104
+Installed-Size: 161115
 Provides: etherpad-lite
 Pre-Depends: adduser
 Depends: nodejs (>= 24), ca-certificates
@@ -12,12 +12,12 @@ Recommends: libreoffice, curl
 Suggests: postgresql-client, mariadb-client
 Conflicts: etherpad-lite
 Replaces: etherpad-lite
-Filename: pool/main/e/etherpad/etherpad_3.3.29-1_amd64.deb
-Size: 44311152
-MD5sum: 5f93382ecf0179ec30fc4448c60ccf62
-SHA1: a7cb6433b7421d41590a3b0dcdc607acba4951db
-SHA256: 78a36c7eed3ee6fa6721ad25fa84a5b72b790d96686d0bc10859b6910f72c228
-SHA512: c32370362862c2cb960272bbc327a568d05816acfab6b4bd4431fd116b067aee179f31fd4fd0019c2a7f5b2cf76a755fcf79a896cc45344275fe5f20db213797
+Filename: pool/main/e/etherpad/etherpad_3.3.30-1_amd64.deb
+Size: 44318352
+MD5sum: 1d469a6b0d0268db18f7fe5cb6e84067
+SHA1: 993f2929e8e423a550be4048c2b86965cd17876e
+SHA256: 8f1de0266e16a4a3ab7d2a0a1d75fb040abdf2ebc5b5126f2a8aae46949b2c69
+SHA512: 6bb61877630fce0229d81aa3aafdc702fe4a5914fad8c5fb3afe7534c7b07c71ea7ec13ef60abf5f22abd385cb79d8a882f8bcb492e48089ac90a6c794ad4bb2
 Homepage: https://etherpad.org
 Description: Etherpad is a real-time collaborative editor for the web.
  This package installs Etherpad as a systemd service running
