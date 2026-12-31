@@ -1,4 +1,4 @@
-import {GITHUB_HELP, PATH_TO_GITHUB, PATH_TO_WIKI} from "../Constants.ts";
+import {GITHUB_HELP, PATH_TO_GITHUB, DOCS_SITE} from "../Constants.ts";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faWrench} from "@fortawesome/free-solid-svg-icons";
 
@@ -11,7 +11,7 @@ export const Contribute = ()=>{
         <p>Etherpad is maintained by a small volunteer team and depends on contribution. Pick the way that fits you.</p>
 
         <h5 className="text-xl font-bold mb-3 mt-6 dark:text-white">Contribute code, docs, translations, or plugins</h5>
-        <p>Bug fixes, new plugins, documentation improvements, and translations are all welcome. Read the <a target="_blank" className="underline" href="https://github.com/ether/etherpad/blob/master/CONTRIBUTING.md">contributor guide</a>, or browse <a target="_blank" className="underline" href={PATH_TO_WIKI}>the wiki</a> for orientation. The project follows a standard fork-and-PR workflow against <code>ether/develop</code> on <a target="_blank" className="underline" href={PATH_TO_GITHUB}>GitHub</a>; <code>master</code> tracks stable releases.</p>
+        <p>Bug fixes, new plugins, documentation improvements, and translations are all welcome. Read the <a target="_blank" className="underline" href="https://github.com/ether/etherpad/blob/master/CONTRIBUTING.md">contributor guide</a>, or browse <a target="_blank" className="underline" href={DOCS_SITE}>the documentation</a> for orientation. The project follows a standard fork-and-PR workflow against <code>ether/develop</code> on <a target="_blank" className="underline" href={PATH_TO_GITHUB}>GitHub</a>; <code>master</code> tracks stable releases.</p>
 
         <h5 className="text-xl font-bold mb-3 mt-6 dark:text-white">Become a maintainer</h5>
         <p>We are actively looking for maintainers with experience in Node.js, real-time systems, or institutional collaboration tooling. Open an <a target="_blank" className="underline" href="https://github.com/ether/etherpad/issues">issue</a> or contact <a target="_blank" className="underline" href="https://github.com/JohnMcLear">John McLear</a> to start a conversation.</p>
