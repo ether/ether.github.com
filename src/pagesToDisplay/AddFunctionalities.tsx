@@ -9,8 +9,8 @@ export const AddFunctionalities = ()=>{
             <FontAwesomeIcon icon={faPlug} className="mr-4"/>
             Add Functionality</h2>
         <span className="dark:text-gray-400">
-        Etherpad is very customizable through plugins. Instructions can be found in the <a
-        href={ADDITIONAL_PLUGINS} target="_blank">plugin wiki article</a>
+        Etherpad is very customizable through plugins. Browse the available plugins on the <a
+        href={ADDITIONAL_PLUGINS}>plugins page</a>
         </span>
         <p className="full-features-demo">
             <Suspense>
