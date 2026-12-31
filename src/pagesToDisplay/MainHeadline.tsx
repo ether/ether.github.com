@@ -1,9 +1,9 @@
-import gif from '../assets/img/etherpad_demo.gif'
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCogs, faLanguage, faServer, faUsers} from "@fortawesome/free-solid-svg-icons";
 import {Suspense} from "react";
 import Link from "next/link";
 import {InstallOneLiner} from "../components/InstallOneLiner.tsx";
+import {HeroDemo} from "../components/HeroDemo.tsx";
 export const MainHeadline = () => {
     return <div className="content primary showcase">
         <div className="wrap">
@@ -19,7 +19,7 @@ export const MainHeadline = () => {
 
         <div className="demo justify-center flex">
             <Suspense>
-                <img src={gif.src} alt="Show the editor and how fast you can collaborate with other people online."/>
+                <HeroDemo/>
             </Suspense>
         </div>
 
