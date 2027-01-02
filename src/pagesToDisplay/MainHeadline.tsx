@@ -13,15 +13,11 @@ export const MainHeadline = () => {
             <p className="text-xl mb-6 dark:text-gray-300">
                 Real-time collaborative editing where authorship is the default, your server is the only server, and you decide what AI (if any) ever touches your text.
             </p>
-
-            <InstallOneLiner/>
         </div>
 
-        <div className="demo justify-center flex">
-            <Suspense>
-                <HeroDemo/>
-            </Suspense>
-        </div>
+        <Suspense>
+            <HeroDemo install={<InstallOneLiner/>}/>
+        </Suspense>
 
         <div className="wrap">
             <h3 className="text-2xl font-bold mt-8 mb-4 dark:text-white">Sixteen years of being trusted with documents that matter</h3>
