@@ -1,9 +1,9 @@
-import gif from '../assets/img/etherpad_demo.gif'
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCogs, faLanguage, faServer, faUsers} from "@fortawesome/free-solid-svg-icons";
 import {Suspense} from "react";
 import Link from "next/link";
 import {InstallOneLiner} from "../components/InstallOneLiner.tsx";
+import {HeroDemo} from "../components/HeroDemo.tsx";
 export const MainHeadline = () => {
     return <div className="content primary showcase">
         <div className="wrap">
@@ -13,15 +13,11 @@ export const MainHeadline = () => {
             <p className="text-xl mb-6 dark:text-gray-300">
                 Real-time collaborative editing where authorship is the default, your server is the only server, and you decide what AI (if any) ever touches your text.
             </p>
-
-            <InstallOneLiner/>
         </div>
 
-        <div className="demo justify-center flex">
-            <Suspense>
-                <img src={gif.src} alt="Show the editor and how fast you can collaborate with other people online."/>
-            </Suspense>
-        </div>
+        <Suspense>
+            <HeroDemo install={<InstallOneLiner/>}/>
+        </Suspense>
 
         <div className="wrap">
             <h3 className="text-2xl font-bold mt-8 mb-4 dark:text-white">Sixteen years of being trusted with documents that matter</h3>
